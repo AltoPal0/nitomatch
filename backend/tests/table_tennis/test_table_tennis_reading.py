@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 from table_tennis_rally import FPS, STROKES, camera, film, read
 
-from nitomatch.sports.table_tennis import shots
+from nitomatch.sports.table_tennis import events, shots
 from nitomatch.sports.table_tennis.reading import BOUNCE, HIT, SERVE, SERVED, Event, Eye
 from nitomatch.sports.table_tennis.table import LENGTH, WIDTH, on_table, zone
 
@@ -103,6 +103,17 @@ def test_the_hand_climbs_through_a_topspin_and_stays_level_in_a_push(cam):
     came = Event(8, HIT, 1, np.array([0.7, 2.9, 0.2]), np.zeros(2), fit=0.9, speed=6.0, fall=-8.0)
     rally = [came, Event(20, BOUNCE, 0, np.array([0.7, 0.4, 0.02]), np.zeros(2)), e]
     assert [shots.kind(rally, 2, FPS, c) for c in (*seen, None)] == ["push", "topspin", "stroke"]
+
+
+def test_a_ball_given_back_after_the_point_is_no_stroke():
+    def event(f, kind, end, hidden=False):
+        return Event(f, kind, end, np.zeros(3), np.zeros(2), hidden=hidden)
+
+    point = [event(0, SERVE, 0), event(4, SERVED, 0), event(12, BOUNCE, 1), event(18, HIT, 1), event(30, BOUNCE, 0)]
+    given_back = [event(42, HIT, 0, hidden=True), event(52, BOUNCE, 1), event(60, HIT, 1), event(72, BOUNCE, 0)]
+    assert events._until_dead(point + given_back) == point
+    on = [event(80, HIT, 0), event(90, BOUNCE, 1), event(98, HIT, 1)]
+    assert events._until_dead(point + given_back + on) == point + given_back + on
 
 
 def test_nobody_hits_the_ball_the_table_did_not_send_them(cam):
