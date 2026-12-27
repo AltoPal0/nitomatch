@@ -488,6 +488,11 @@ Notable changes, newest first. The format follows
 
 ### Fixed
 
+- **Table tennis: the ball given back between two points is no longer a rally.** It goes over the net
+  like a serve, but nobody is ready to play: a rally of one or two strokes is left out when the players
+  stand straighter than in the long rallies of the same video. The other way round, a rally of which
+  little was seen now counts when they are ready.
+
 - **Volleyball: fewer rallies read in dead time.** A ball passed back after the point, bounced by the
   server or rolling was taken for a rally. A rally is now kept only when its ball is seen going over the
   net: above the tape between the posts on the picture, or, from a camera that looks along the net,
