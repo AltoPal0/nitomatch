@@ -488,6 +488,10 @@ Notable changes, newest first. The format follows
 
 ### Fixed
 
+- **Table tennis: forehands are no longer taken for backhands, and topspins are recognised.** The side is read from
+  the swing before the contact, and the kind from how far the hand climbs as well as from the ball's flight, so the
+  last stroke of a rally has a kind too. On 137 strokes labelled by eye, 116 kinds are right instead of 73. See
+  `docs/table-tennis.md`.
 - **Table tennis: the ball given back between two points is no longer a rally.** It goes over the net
   like a serve, but nobody is ready to play: a rally of one or two strokes is left out when the players
   stand straighter than in the long rallies of the same video. The other way round, a rally of which

@@ -297,9 +297,11 @@ def _hits(r: events.Rally, bef: Score, pl, hands: dict, eye: Eye, table: Table, 
         net = leaves.net_z if leaves.fit >= shots.SEEN else None
         slot = pl.slots(e.end)[0]
         pos = pl.near(slot, int(round(e.f)))
-        stroke = None
+        stroke = climbed = None
         if e.kind == HIT and not e.hidden and pos is not None:
-            stroke = shots.side_of(e, pl.kpts[slot], pos, hands[SIDES[side]]["hand"], eye, fps)
+            hand = hands[SIDES[side]]["hand"]
+            stroke = shots.side_of(e, pl.kpts[slot], pos, hand, eye, fps)
+            climbed = shots.climb(e, pl.kpts[slot], pos, hand, eye, fps)
         n = len(out) + 1 + shift
         out.append(
             {
@@ -307,7 +309,7 @@ def _hits(r: events.Rally, bef: Score, pl, hands: dict, eye: Eye, table: Table, 
                 "t": _r(e.f / fps),
                 "side": side,
                 "end": e.end,
-                "kind": "serve" if n == 1 else shots.kind(r.events, i, fps),
+                "kind": "serve" if n == 1 else shots.kind(r.events, i, fps, climbed),
                 "stroke": stroke,
                 "spin": None if n == 1 else shots.spin(r.events, i),
                 "speed_kmh": shots.speed_kmh(e, serve=n == 1),
