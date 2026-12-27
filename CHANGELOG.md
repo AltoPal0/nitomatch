@@ -488,6 +488,11 @@ Notable changes, newest first. The format follows
 
 ### Fixed
 
+- **Table tennis: the ball over a table washed out by daylight.** A table that mirrors a window is as pale
+  as the ball, which was then lost just where it bounces, and most rallies with it. What passes over such a
+  table is now brought out before the ball is looked for. Other tables are read as before. See
+  `docs/table-tennis.md`.
+
 - **Volleyball: fewer rallies read in dead time.** A ball passed back after the point, bounced by the
   server or rolling was taken for a rally. A rally is now kept only when its ball is seen going over the
   net: above the tape between the posts on the picture, or, from a camera that looks along the net,
