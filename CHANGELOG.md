@@ -495,6 +495,9 @@ Notable changes, newest first. The format follows
 
 ### Fixed
 
+- **macOS: no more empty squares on the video.** The font used on a Mac had no "·", which separates what is written on
+  the badminton and table tennis videos. Another one, of nearly the same width, takes its place.
+
 - **Windows: an analysis no longer stops because its page is open.** The page reads a video's record while the
   analysis writes its progress there, which Windows may refuse: it is now tried again.
 - **Videos whose pixels are not square** (a 4:3 picture stored as 1920x1080, as some converters write them)

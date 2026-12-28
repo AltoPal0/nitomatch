@@ -87,7 +87,7 @@ FONT_CANDIDATES = [
     env_raw("FONT") or "",
     "C:/Windows/Fonts/bahnschrift.ttf",
     "C:/Windows/Fonts/segoeuib.ttf",
-    "/System/Library/Fonts/Supplemental/DIN Alternate Bold.ttf",
+    "/System/Library/Fonts/Supplemental/Arial Narrow Bold.ttf",
     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
 ]
 
