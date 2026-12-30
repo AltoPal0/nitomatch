@@ -10,14 +10,14 @@ install or image with RF-DETR holds no Ultralytics code or weights.
 
 | Component | Use | Licence | Source |
 |---|---|---|---|
-| Ultralytics YOLO11 (code and `yolo11m-pose.pt` weights; the default detector family) | player pose (badminton, goalkeeper, shirt numbers) | AGPL-3.0 | https://github.com/ultralytics/ultralytics |
+| Ultralytics YOLO11 (code and `yolo11m-pose.pt` weights; the default detector family) | player pose (badminton, goalkeeper, shirt numbers, padel) | AGPL-3.0 | https://github.com/ultralytics/ultralytics |
 | Ultralytics YOLO11 (`yolo11n.pt`, `yolo11s.pt`, `yolo11m.pt` weights) | football: players and ball (default detector) | AGPL-3.0 | https://github.com/ultralytics/ultralytics |
 | RF-DETR (code, and the Nano, Medium, Large and Keypoint Preview weights; the other detector family, installed with `requirements-rfdetr.txt`) | football: players and ball; player pose (badminton, goalkeeper, shirt numbers) | Apache-2.0 | https://github.com/roboflow/rf-detr |
 | DINOv2 (the backbone inside RF-DETR) | (part of RF-DETR) | Apache-2.0 | https://github.com/facebookresearch/dinov2 |
 | ByteTrack (method and code, ported in `backend/nitomatch/sports/football/bytetrack.py`) | football: tracking | MIT | https://github.com/ifzhang/ByteTrack |
 | TrackNetV3 + InpaintNet (architecture adapted in `backend/nitobad/shuttle.py`, checkpoints) | shuttle tracking | MIT | https://github.com/qaz812345/TrackNetV3 |
 | TrackNetV3 fine-tuned on beach volleyball (`tracknet_best.pt`, downloaded only with `--beach-volleyball`)¹ | volleyball vA: ball | MIT | https://huggingface.co/deadfast/beach-volley-vision-models |
-| WASB-SBDT (HRNet ball detector, network copied in `backend/nitobad/wasb_net.py`, `wasb_tennis_best.pth.tar` tennis weights) | tennis: ball; the network of table tennis's | MIT | https://github.com/nttcom/WASB-SBDT |
+| WASB-SBDT (HRNet ball detector, network copied in `backend/nitobad/wasb_net.py`, `wasb_tennis_best.pth.tar` tennis weights) | tennis and padel: ball; the network of table tennis's | MIT | https://github.com/nttcom/WASB-SBDT |
 | UpliftingTableTennis (`wasb/model.pt`, the WASB network trained on table tennis by Kienzle et al., University of Augsburg) | table tennis: ball | GPL-3.0 | https://github.com/KieDani/UpliftingTableTennis |
 | Table finder (`table.pt`: `inference_tabledetection/hrnet/model.pt` of UpliftingTableTennis, taught further for NitoMatch by `backend/nitomatch/sports/table_tennis/find_table_train.py`)³ | table tennis: the corners of the table | GPL-3.0 | https://github.com/yluom/nitomatch/releases |
 | Reader of the umpire's board (`board.npz`, taught for NitoMatch from scratch by `backend/nitomatch/sports/table_tennis/board_train.py`)² | table tennis: the score on the board | AGPL-3.0 | https://github.com/yluom/nitomatch/releases |

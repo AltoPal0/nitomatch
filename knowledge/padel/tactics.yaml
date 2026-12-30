@@ -1,0 +1,117 @@
+# Padel tactics: what the engine looks for in each rally, thresholds and texts, FR / EN.
+#
+# Loaded by backend/nitomatch/sports/padel/tactics.py on every analysis: edit freely, `python -m
+# nitomatch.sports.padel report` applies the new values in seconds, without reading the video again.
+#
+# Distances are metres FROM THE NET, on the pair's own side (0 = the net, 6.95 = the service line, 10 = the back
+# glass). All thresholds are working values ("ours"), for intermediate players, to be settled with a coach: schools
+# differ on how close to the net to stand and on how far apart partners should be.
+#
+# `weight` (1..3): how much the mistake usually costs; it orders what is shown first.
+
+zones:
+  net_m: 4.3            # closer than this: at the net
+  back_m: 6.4           # further than this: at the back. Between the two: no man's land
+
+grace:                  # what is normal just after the serve is no mistake
+  serving_s: 3.5        # the server comes up while the partner waits at the net
+  receiving_s: 2.5      # the receiver's partner may stand forward
+
+rules:
+  alone_at_net:
+    weight: 3
+    min_s: 1.2
+    depth_gap_m: 3.2    # between the two partners
+    title: {fr: "Montée seul au filet", en: "Alone at the net"}
+    text:
+      fr: "Un joueur est au filet, son partenaire est resté au fond ({gap} m d'écart en profondeur pendant {dur} s). La diagonale entre les deux est ouverte."
+      en: "One player is at the net, the partner stayed at the back ({gap} m apart in depth for {dur} s). The diagonal between them is open."
+    advice:
+      fr: "On monte à deux ou on ne monte pas : annoncez « on monte » sur un lob profond ou une balle lente, et partez ensemble."
+      en: "Go up together or not at all: call it on a deep lob or a slow ball, and leave together."
+  left_behind:
+    weight: 3
+    min_s: 1.2
+    depth_gap_m: 3.2
+    title: {fr: "Partenaire resté devant", en: "Partner stayed up front"}
+    text:
+      fr: "Un joueur a reculé pour défendre, l'autre est resté au filet ({gap} m d'écart pendant {dur} s)."
+      en: "One player went back to defend, the other stayed at the net ({gap} m apart for {dur} s)."
+    advice:
+      fr: "Quand votre partenaire recule sur un lob, reculez avec lui jusqu'à sa hauteur, puis remontez ensemble."
+      en: "When your partner goes back on a lob, go back level with them, then come up again together."
+  hole_in_middle:
+    weight: 2
+    min_s: 1.0
+    side_gap_m: 5.6     # between partners at about the same depth
+    title: {fr: "Trou au centre", en: "Hole in the middle"}
+    text:
+      fr: "Les deux joueurs sont à {gap} m l'un de l'autre pendant {dur} s : le centre est ouvert."
+      en: "The two players are {gap} m apart for {dur} s: the middle is open."
+    advice:
+      fr: "Décalez-vous tous les deux du côté de la balle, comme reliés par une corde de 4 m. Laissez la ligne plutôt que le centre."
+      en: "Both slide towards the ball, as if tied by a 4 m rope. Give up the line rather than the middle."
+  same_side:
+    weight: 2
+    min_s: 0.8
+    side_gap_m: 1.7
+    title: {fr: "Tous les deux du même côté", en: "Both on the same side"}
+    text:
+      fr: "Les deux partenaires sont à {gap} m l'un de l'autre pendant {dur} s : une moitié du terrain est vide."
+      en: "The partners are {gap} m apart for {dur} s: half of the court is empty."
+    advice:
+      fr: "Si votre partenaire vient dans votre zone, prenez la sienne tout de suite : on change de côté, on ne se double pas."
+      en: "If your partner comes into your area, take theirs at once: switch sides, do not double up."
+  no_mans_land:
+    weight: 2
+    min_s: 1.6
+    max_speed_mps: 1.1  # standing there, not crossing it
+    margin_m: 0.35      # this far inside the zone at least: a far player's feet are known to about that
+    title: {fr: "Arrêté à mi-court", en: "Standing at mid-court"}
+    text:
+      fr: "La paire garde un joueur au moins à {gap} m du filet pendant {dur} s, entre les deux positions utiles : la balle arrive dans les pieds."
+      en: "The pair keeps at least one player {gap} m from the net for {dur} s, between the two useful positions: the ball lands at the feet."
+    advice:
+      fr: "La mi-court se traverse, on ne s'y arrête pas : allez jusqu'à 2 à 3 m du filet, ou restez derrière la ligne de service."
+      en: "Mid-court is crossed, not lived in: go on to 2-3 m from the net, or stay behind the service line."
+  server_stays_back:
+    weight: 2
+    after_s: 4.5        # looked at this long after the serve
+    title: {fr: "Serveur resté au fond", en: "Server stayed back"}
+    text:
+      fr: "{dur} s après son service, le serveur est encore à {gap} m du filet."
+      en: "{dur} s after the serve, the server is still {gap} m from the net."
+    advice:
+      fr: "Servez pour monter : service lent et profond, puis avancez jusqu'à la première volée. Le service donne le filet, ne le rendez pas."
+      en: "Serve to come up: slow and deep, then move in for the first volley. The serve gives you the net, do not hand it back."
+  net_left_free:
+    weight: 2
+    min_s: 3.0
+    title: {fr: "Filet laissé libre", en: "Net left free"}
+    text:
+      fr: "Les quatre joueurs sont au fond pendant {dur} s : aucune paire ne prend le filet."
+      en: "All four players are at the back for {dur} s: no pair takes the net."
+    advice:
+      fr: "Au padel, le filet gagne les points. Si les adversaires sont au fond, la prochaine balle profonde est le signal pour monter à deux."
+      en: "In padel the net wins the points. When the opponents are back, the next deep ball is the signal to go up together."
+  pinned_back:
+    weight: 1
+    min_s: 7.0
+    title: {fr: "Défense subie trop longtemps", en: "Pinned at the back"}
+    text:
+      fr: "La paire défend au fond pendant {dur} s face à deux adversaires au filet, sans les faire reculer."
+      en: "The pair defends at the back for {dur} s against two opponents at the net, without moving them back."
+    advice:
+      fr: "Faites-les reculer avec un lob haut et profond plutôt qu'une balle de plus à hauteur de volée, puis prenez leur place."
+      en: "Push them back with a high deep lob rather than one more ball at volley height, then take their place."
+  too_close:
+    weight: 1
+    min_s: 1.2
+    net_m: 1.2
+    title: {fr: "Collé au filet", en: "Glued to the net"}
+    text:
+      fr: "Un joueur reste {dur} s à {gap} m du filet : tout lob passe derrière lui."
+      en: "A player stays {dur} s at {gap} m from the net: any lob goes over."
+    advice:
+      fr: "Entre deux volées, revenez à 2 ou 3 m du filet pour couvrir le lob."
+      en: "Between two volleys, come back to 2-3 m from the net to cover the lob."
