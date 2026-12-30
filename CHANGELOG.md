@@ -501,6 +501,22 @@ Notable changes, newest first. The format follows
 
 ### Fixed
 
+- **Football: the assistant referees are no longer players.** With the referee's colour given, one person in it was
+  kept at a time: the assistants, in the same shirt, went to the team whose colour was nearest, or took the place of
+  the referee, who then became a player. On a full-size pitch one assistant is now set aside along each touchline,
+  besides the referee. On an eleven-a-side match, the "blue player" who was an assistant for three minutes is gone. A
+  match already analysed gets it when its teams are computed again. See `docs/football.md`.
+
+- **Football: a team in navy called "blue" no longer vanishes into the referee's colour.** When every shirt of a team
+  was nearer to the referee's colour than to the team's own name, the referee's colour took the whole team, and its
+  players then went to the other one. The two teams are now found first, and the referee after them.
+
+- **Football: a goalkeeper in black is no longer an outfield player.** When no goalkeeper colour is given, a dark kit
+  reads as the colour of a team in blue or black, and a goalkeeper was only recognised inside his goal area: further
+  out, he was mixed with an outfield player or left out. Who stands alone at the back in a kit no outfield player
+  wears is now the goalkeeper of that end, on a full-size or reduced pitch. A match already analysed gets it when its
+  teams are computed again. See `docs/football.md`.
+
 - **macOS: no more empty squares on the video.** The font used on a Mac had no "·", which separates what is written on
   the badminton and table tennis videos. Another one, of nearly the same width, takes its place.
 
