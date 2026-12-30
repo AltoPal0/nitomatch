@@ -507,6 +507,11 @@ Notable changes, newest first. The format follows
 
 ### Fixed
 
+- **Table tennis: the ball no longer jumps to something else on the video.** The trail could go from the ball to the next
+  table's one, or to a mark behind the player who had just hit it. The ball is now placed from the flights that were
+  read: where it is hidden along one of them, its place is worked out and drawn as dots, never as seen. Points, strokes
+  and statistics do not change. Analyse a match again to have it. See `docs/table-tennis.md`.
+
 - **Football: the assistant referees are no longer players.** With the referee's colour given, one person in it was
   kept at a time: the assistants, in the same shirt, went to the team whose colour was nearest, or took the place of
   the referee, who then became a player. On a full-size pitch one assistant is now set aside along each touchline,
