@@ -13,6 +13,10 @@ Notable changes, newest first. The format follows
   lines and 30 frames per second at most. On a line of 30 Mbit/s a 4K video stopped to load and took 1 to 4 s to
   jump to another action; its copy plays without a stop and jumps in 0.2 s. It is made while the analysis runs. See
   `docs/worker.md`.
+- **Table tennis: the table is found by itself.** When a match is prepared, its four corners are no longer clicked: the
+  app looks at several pictures of the video, keeps the one that shows the table best, draws its outline with how sure
+  it is, and waits for a yes. A corner can still be dragged, and all four still be clicked. When it is not sure enough,
+  it proposes nothing. See `docs/table-tennis.md`.
 
 - **Table tennis: measure a change.** `python -m nitomatch.sports.table_tennis.evaluate` compares an analysis with a
   sheet filled in by eye (points, score, changes of ends, umpire's board, servers, endings, doubts, hands, strokes), says
